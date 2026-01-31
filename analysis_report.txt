@@ -1,0 +1,29 @@
+
+Advanced Causal Inference with Synthetic Instrumental Variables
+
+1. Data Generating Process (DGP)
+A confounder (Z) affects both the treatment (D) and outcome (Y), creating endogeneity.
+An instrument (I) affects D but does not directly affect Y.
+The true causal effect of D on Y is set to 2.5.
+
+2. OLS Bias
+Because D is correlated with the error term, OLS estimates are biased.
+The estimated OLS coefficient deviates from the true causal effect.
+
+3. Two-Stage Least Squares (2SLS)
+Stage 1: D is regressed on I and Z to obtain predicted treatment (D_hat).
+Stage 2: Y is regressed on D_hat and Z to estimate the causal effect.
+
+4. Diagnostic Check
+The first-stage regression shows strong instrument relevance.
+- High R-squared
+- F-statistic well above the rule-of-thumb threshold (F > 10)
+
+5. Results
+- OLS estimate is biased
+- 2SLS estimate closely recovers the true causal effect
+- Percentage difference between OLS and 2SLS is reported
+
+6. Conclusion
+This project demonstrates how Instrumental Variables correct endogeneity bias
+and recover valid causal effects when OLS fails.
